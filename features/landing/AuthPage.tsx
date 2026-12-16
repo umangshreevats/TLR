@@ -10,7 +10,7 @@ const AuthPage = ({ newUser }: { newUser: boolean }) => {
 
 
     return (
-        <div className="w-screen h-screen overflow-y-hidden">
+        <div className="w-screen h-screen overflow-y-hidden flex gap-0 bg-background">
             <AppInfo />
             {newUser ? <Register /> : <Login />}
         </ div>

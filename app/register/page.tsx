@@ -1,5 +1,7 @@
+import AuthPage from "@/features/landing/AuthPage";
+
 export default async function RegisterPage () {
 
-    
-    return <></>
+
+    return <AuthPage newUser={true} />
 }
