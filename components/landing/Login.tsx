@@ -10,7 +10,7 @@ const Login = () => {
     const [password, setPassword] = useState("");
 
 
-    return <div className="flex-1 h-full flex flex-col justify-center p-10">
+    return <div className="flex-1 h-full flex flex-col justify-center p-5">
         <form className="w-full min-h-[500px] bg-secondary-accent rounded-2xl p-10">
             <h2 className="font-bold text-4xl text-surface">
                 Login
