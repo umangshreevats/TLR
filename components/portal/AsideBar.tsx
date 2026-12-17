@@ -19,7 +19,7 @@ const AsideBar = () => {
         { id: "my-reports", name: "My Reports", icon: ClipboardList, link: "/portal/my-reports", current: current === "my-reports" }
     ];
 
-    return <div className="hidden md:block w-64 h-full bg-surface p-5 flex flex-col gap-5">
+    return <div className="hidden md:block w-64 h-full bg-sidebar p-5 flex flex-col gap-5">
 
         <Link href="/portal/">
             <AppName />

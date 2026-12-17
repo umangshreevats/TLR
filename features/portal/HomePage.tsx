@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { NavOption } from "@/components/common/Dropdown";
 import Dropdown from "@/components/common/Dropdown";
+import Items from "@/components/portal/Items";
 
 
 type ViewMode = "post" | "grid" | "list";
@@ -56,7 +57,7 @@ const HomePage = () => {
             cursor-pointer text-secondary ${f.current && "bg-secondary-accent text-surface border-none"}`}>
                 {f.name}
             </button>)}
-            
+
             <div className="flex-1" />
 
             <Dropdown navOptions={viewOptions} className="p-2 rounded-lg border border-border">
@@ -65,6 +66,8 @@ const HomePage = () => {
                 {viewMode === "list" && <List size={20} />}
             </Dropdown>
         </div>
+
+        <Items />
 
     </section>
 }
