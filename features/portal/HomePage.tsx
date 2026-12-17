@@ -47,7 +47,10 @@ const HomePage = () => {
         }
     ];
 
-    return <section className="w-full md:w-[60%] flex flex-col gap-5 p-5">
+    return <section className="w-full md:w-[60%] overflow-scroll flex flex-col gap-5 p-5"
+    style={{
+        scrollbarWidth: "none"
+    }}>
         <TopSearch />
 
         <div className="relative w-full flex gap-2 items-center">

@@ -1,19 +1,24 @@
 'use client';
 import Image from "next/image";
-import { MapPin, Calendar, MessageCircle } from "lucide-react";
+import { MapPin, Calendar, MessageSquareText } from "lucide-react";
 
 const Items = () => {
 
 
-    return <div className="w-full bg-surface rounded-md p-5 flex flex-col flex-wrap gap-3">
+    return <div className="w-full shadow-[0_0_0_1px_rgba(100,100,100,0.18)] bg-surface rounded-md p-5 flex flex-col flex-wrap gap-3">
 
-        <div className="w-full flex gap-5">
-            <p className="w-full text-text">
+        <div className="relative w-full flex gap-5">
+            <p className="w-full text-text py-2">
                 <span className="font-bold text-secondary-accent">
                     {"Reported By: "}
                 </span>
                 Someone
             </p>
+
+
+            <span className="absolute text-surface font-bold bg-error right-0 p-2 border border-error rounded-sm">
+                Lost
+            </span>
         </div>
         <Image src="https://images.unsplash.com/photo-1523275335684-37898b6baf30"
             alt="Watch"
@@ -59,7 +64,9 @@ const Items = () => {
             3 hours ago
         </p>
 
-        <MessageCircle />
+        <button type="button" className="cursor-pointer w-full flex flex-row-reverse hover:text-accent text-secondary-text">
+            <MessageSquareText size={20} />
+        </button>
     </div>
 }
 
