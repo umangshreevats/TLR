@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Search, PackageCheck } from "lucide-react";
 import MyDatePicker from "@/components/common/MyDatePicker";
-
+import { toast } from "sonner";
 
 export type Item = {
     reporting_type: "lost" | "found",
@@ -20,10 +20,58 @@ const ReportItem = () => {
         item_description: "",
         location: "",
         date: null
-    })
+    });
+    const [loading, setLoading] = useState(false);
+
+    const handleReportSubmit = async (e: any) => {
+
+        e.preventDefault();
+
+        try {
+
+            if (itemInfo.reporting_type.length === 0 || itemInfo.item_name.length === 0 || itemInfo.location.length === 0 || !itemInfo.date
+            ){
+                toast.error("Some of the fields are empty");
+                return;
+            }
+
+            setLoading(true);
+
+            const formData = new FormData();
+            formData.set("report_type", itemInfo.reporting_type);
+            formData.set("item_name", itemInfo.item_name);
+            formData.set("item_description", itemInfo.item_description);
+            formData.set("location", itemInfo.location);
+            formData.set("date", itemInfo.date.toISOString());
+
+
+            const response = await fetch(`/api/report`, {
+                method: "POST",
+                body: formData
+            });
+
+
+            const result = await response.json();
+
+            if(!response.ok) {
+                toast.error("Error submitting the report: " + result.message);
+                setLoading(false);
+                return;
+            }
+
+            toast.success("Report submitted successfully!");
+        } catch (error: unknown){
+
+            if(error instanceof Error) {
+                toast.error("Error submitting the report: " + error.message);
+            }
+        } finally {
+            setLoading(false);
+        }
+    }
     return <section className="flex-1 bg-background overflow-y-scroll">
 
-        <form className="w-full flex flex-col p-5 gap-8">
+        <form onSubmit={handleReportSubmit} className="w-full flex flex-col p-5 gap-8">
             <div className="w-full">
                 <h1 className="text-4xl p-2 font-bold text-text border-b-2 border-dashed border-text">
                     Create an Item Report
@@ -138,8 +186,10 @@ const ReportItem = () => {
 
 
             {/*Submit Button*/}
-            <button type="submit" className="p-3 cursor-pointer hover:bg-secondary-accent rounded-md bg-accent text-surface text-center">
-                Submit
+            <button type="submit" disabled={loading} className={`p-3 cursor-pointer disabled:cursor-not-allowed disabled:bg-secondary-accent
+             hover:bg-secondary-accent 
+            rounded-md bg-accent text-surface text-center`}>
+                {loading ? "Submitting..." : "Submit"}
             </button>
         </form>
     </section>
