@@ -3,7 +3,6 @@
 import AppInfo from "@/components/landing/AppInfo";
 import Login from "@/components/landing/Login";
 import Register from "@/components/landing/Register";
-import { schoolCampus } from "@/data/images";
 
 
 const AuthPage = ({ newUser }: { newUser: boolean }) => {
