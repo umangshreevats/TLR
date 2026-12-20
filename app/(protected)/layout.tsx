@@ -1,5 +1,7 @@
 import { auth } from "@/lib/auth/server";
 import { redirect } from "next/navigation";
+import { sql } from "@/lib/db";
+import { AuthProvider } from "./AuthProvider";
 
 
 export const instant = false;
@@ -14,5 +16,8 @@ export default async function ProtectedLayout({
         redirect("/login");
     }
 
-    return <>{children}</>;
+    const [userData] = await sql`
+    SELECT * FROM public.users WHERE email = ${session?.user.email}`;
+
+    return <AuthProvider userData={userData}>{children}</AuthProvider>;
 }

@@ -1,6 +1,6 @@
+import ReportItem from "@/features/portal/ReportItem";
+
 export default function ReportPage() {
 
-    return <div>
-        
-    </div>
+    return <ReportItem />
 }
