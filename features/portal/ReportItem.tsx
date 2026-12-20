@@ -1,19 +1,29 @@
 "use client";
 import { useState } from "react";
 import { Search, PackageCheck } from "lucide-react";
+import MyDatePicker from "@/components/common/MyDatePicker";
 
 
+export type Item = {
+    reporting_type: "lost" | "found",
+    item_name: string,
+    item_description: string,
+    location: string,
+    date: Date | null
+}
 const ReportItem = () => {
 
 
-    const [itemInfo, setItemInfo] = useState({
+    const [itemInfo, setItemInfo] = useState<Item>({
         reporting_type: "lost",
         item_name: "",
-        item_description: ""
+        item_description: "",
+        location: "",
+        date: null
     })
     return <section className="flex-1 bg-background overflow-y-scroll">
 
-        <form className="w-full flex flex-col p-5 gap-10">
+        <form className="w-full flex flex-col p-5 gap-8">
             <div className="w-full">
                 <h1 className="text-4xl p-2 font-bold text-text border-b-2 border-dashed border-text">
                     Create an Item Report
@@ -72,31 +82,65 @@ const ReportItem = () => {
                     Item Name
                 </h2>
 
-                <input type="text" 
-                value={itemInfo.item_name}
-                onChange={(e) => setItemInfo(prev => ({
-                    ...prev,
-                    item_name: e.target.value
-                }))}
-                className="w-full p-3 outline-none rounded-sm bg-surface border border-accent"
+                <input type="text"
+                    value={itemInfo.item_name}
+                    onChange={(e) => setItemInfo(prev => ({
+                        ...prev,
+                        item_name: e.target.value
+                    }))}
+                    className="w-full p-3 outline-none rounded-sm bg-surface border border-accent"
                     placeholder="What you found?" />
             </div>
 
             {/*Description*/}
-             <div className="w-full flex flex-col gap-5">
+            <div className="w-full flex flex-col gap-5">
                 <h2 className="w-full font-bold text-text text-2xl">
                     Item Description
                 </h2>
 
-                <textarea 
-                value={itemInfo.item_description}
-                onChange={(e) => setItemInfo(prev => ({
-                    ...prev,
-                    item_description: e.target.value
-                }))}
-                className="w-full p-3 outline-none h-64 rounded-sm bg-surface border border-accent"
+                <textarea
+                    value={itemInfo.item_description}
+                    onChange={(e) => setItemInfo(prev => ({
+                        ...prev,
+                        item_description: e.target.value
+                    }))}
+                    className="w-full p-3 outline-none h-64 rounded-sm bg-surface border border-accent"
                     placeholder="Write description about the item?" />
             </div>
+
+            {/*Location*/}
+            <div className="w-full flex flex-col gap-5">
+                <h2 className="w-full font-bold text-text text-2xl">
+                    {itemInfo.reporting_type === "lost" ? "Lost Location" : "Found Location"}
+                </h2>
+
+                <input type="text"
+                    value={itemInfo.location}
+                    onChange={(e) => setItemInfo(prev => ({
+                        ...prev,
+                        location: e.target.value
+                    }))}
+                    className="w-full p-3 outline-none rounded-sm bg-surface border border-accent"
+                    placeholder={itemInfo.reporting_type === "lost" ? "Where was item lost?" : "Where was item found?"} />
+            </div>
+
+            {/*Date and time picker*/}
+            <div className="w-full flex flex-col gap-5">
+                <h2 className="w-full font-bold text-text text-2xl">
+                    Enter date and time
+                </h2>
+
+                <MyDatePicker value={itemInfo.date} onChange={(date: Date | null) => setItemInfo(prev => ({
+                    ...prev,
+                    date: date
+                }))} />
+            </div>
+
+
+            {/*Submit Button*/}
+            <button type="submit" className="p-3 cursor-pointer hover:bg-secondary-accent rounded-md bg-accent text-surface text-center">
+                Submit
+            </button>
         </form>
     </section>
 }
