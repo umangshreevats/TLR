@@ -38,6 +38,7 @@ export async function POST(request: NextRequest) {
         });
 
         if (error) {
+            console.error(error);
             return NextResponse.json({
                 success: false,
                 message: "Error occured while login"
@@ -48,7 +49,7 @@ export async function POST(request: NextRequest) {
 
 
         const [userRegister] = await sql`
-        INSERT INTO public.users (name, email, instition_id) VALUES(${name}, ${email}, ${institution.id}) RETURNING *`;
+        INSERT INTO public.users (name, email, institution_id) VALUES(${name}, ${email}, ${institution.id}) RETURNING *`;
 
 
         return NextResponse.json({
@@ -59,6 +60,9 @@ export async function POST(request: NextRequest) {
             status: 201
         });
     } catch (error: unknown) {
+
+        console.error(error);
+
 
         return NextResponse.json({
             success: false,
