@@ -1,15 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sql } from "@/lib/db";
 import { requireAuth } from "@/lib/auth/require-auth";
+import { uploadImage } from "@/lib/upload-image";
 
 // POST: /api/report
-export async function POST (request: NextRequest) {
+export async function POST(request: NextRequest) {
 
     try {
 
         const user = await requireAuth();
 
-        if(!user) {
+        if (!user) {
 
             return NextResponse.json(
                 { message: "Unauthorized", success: false },
@@ -26,17 +27,18 @@ export async function POST (request: NextRequest) {
         const item_description = body.get("item_descrption") as string;
         const location = body.get("location") as string;
         const date = body.get("date") as string;
-        const item_image = body.get("item_image");
+        const image = body.get("item_image");
 
+        let item_image: string | null = null;
 
-        if(!report_type || (report_type !== "lost" && report_type !== "found")) {
+        if (!report_type || (report_type !== "lost" && report_type !== "found")) {
             return NextResponse.json(
                 { message: "Report type is not mentioned" },
                 { status: 400 }
             )
         }
 
-        if(!item_name || item_name.length === 0) {
+        if (!item_name || item_name.length === 0) {
 
             return NextResponse.json(
                 { message: "Item name is required" },
@@ -44,7 +46,7 @@ export async function POST (request: NextRequest) {
             );
         }
 
-        if(!location || location.length === 0) {
+        if (!location || location.length === 0) {
 
             return NextResponse.json(
                 { message: "Location is required" },
@@ -52,12 +54,16 @@ export async function POST (request: NextRequest) {
             );
         }
 
-        if(!date || date.length === 0) {
+        if (!date || date.length === 0) {
 
             return NextResponse.json(
                 { message: "Date is required" },
                 { status: 400 }
             );
+        }
+
+        if (image instanceof File && image.size > 0) {
+            item_image = await uploadImage(image);
         }
 
 

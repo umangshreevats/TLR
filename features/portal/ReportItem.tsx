@@ -9,7 +9,8 @@ export type Item = {
     item_name: string,
     item_description: string,
     location: string,
-    date: Date | null
+    date: Date | null,
+    item_image: File | null
 }
 const ReportItem = () => {
 
@@ -19,7 +20,8 @@ const ReportItem = () => {
         item_name: "",
         item_description: "",
         location: "",
-        date: null
+        date: null,
+        item_image: null
     });
     const [loading, setLoading] = useState(false);
 
@@ -30,7 +32,7 @@ const ReportItem = () => {
         try {
 
             if (itemInfo.reporting_type.length === 0 || itemInfo.item_name.length === 0 || itemInfo.location.length === 0 || !itemInfo.date
-            ){
+            ) {
                 toast.error("Some of the fields are empty");
                 return;
             }
@@ -44,6 +46,9 @@ const ReportItem = () => {
             formData.set("location", itemInfo.location);
             formData.set("date", itemInfo.date.toISOString());
 
+            if (itemInfo.item_image) {
+                formData.set("item_image", itemInfo.item_image);
+            }
 
             const response = await fetch(`/api/report`, {
                 method: "POST",
@@ -53,16 +58,25 @@ const ReportItem = () => {
 
             const result = await response.json();
 
-            if(!response.ok) {
+            if (!response.ok) {
                 toast.error("Error submitting the report: " + result.message);
                 setLoading(false);
                 return;
             }
 
             toast.success("Report submitted successfully!");
-        } catch (error: unknown){
 
-            if(error instanceof Error) {
+            setItemInfo({
+                reporting_type: "lost",
+                item_name: "",
+                item_description: "",
+                location: "",
+                date: null,
+                item_image: null
+            });
+        } catch (error: unknown) {
+
+            if (error instanceof Error) {
                 toast.error("Error submitting the report: " + error.message);
             }
         } finally {
@@ -124,6 +138,23 @@ const ReportItem = () => {
             </div>
 
             {/*Item informations*/}
+            {/*Item Image*/}
+            <div className="w-full p-5 gap-2 rounded-md border-2 border-dashed border-accent 
+            bg-secondary-accent text-surface flex items-center justify-center flex-col">
+                Upload Image (optional)
+                <label className="p-2 rounded-md bg-accent text-surface" htmlFor="item-image">
+                    Upload
+                </label>
+
+                <input type="file" 
+                accept="image/jpeg, image/png, image/webp"
+                className="hidden" id="item-image" 
+                onChange={(e) => setItemInfo(prev => ({
+                    ...prev,
+                    item_image: e.target.files ? e.target.files[0] : null
+                }))} />
+            </div>
+
             {/*Name*/}
             <div className="w-full flex flex-col gap-5">
                 <h2 className="w-full font-bold text-text text-2xl">
