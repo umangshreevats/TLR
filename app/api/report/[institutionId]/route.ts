@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sql } from "@/lib/db";
 import { requireAuth } from "@/lib/auth/require-auth";
-
+import { getSignedImageUrl } from "@/lib/getSignedImageUrl";
 
 // GET: /api/report/:institutionId
 export async function GET(request: NextRequest,
@@ -27,7 +27,7 @@ export async function GET(request: NextRequest,
             );
         }
 
-        if(institutionId !== user.institution_id) {
+        if (institutionId !== user.institution_id) {
 
             return NextResponse.json(
                 { success: false, message: "Forbidden" },
@@ -42,27 +42,48 @@ export async function GET(request: NextRequest,
         const order = (searchParams.get("order") || "asc") as ("asc" | "desc");
 
 
+        const orderBy = order === "asc" ? sql`ASC` : sql`DESC`;
         const [items, count] = await Promise.all([
-            sql`SELECT * FROM public.reported_items
-        WHERE institution_id = ${institutionId}
-        ORDER BY ${order === "asc" ? sql`ASC` : sql`DESC`}
-        LIMIT ${limit} OFFSET ${skip}`,
-
-            sql`SELECT COUNT(*) AS count
+            sql`
+        SELECT *
         FROM public.reported_items
-        WHERE institution_id = ${institutionId}`
+        WHERE institution_id = ${institutionId}
+        ORDER BY created_at ${orderBy}
+        LIMIT ${limit}
+        OFFSET ${skip}
+    `,
+
+            sql`
+        SELECT COUNT(*) AS count
+        FROM public.reported_items
+        WHERE institution_id = ${institutionId}
+    `
         ]);
+
+        console.log(items);
+        const reportedItems = await Promise.all(
+            items.map(async (item) => ({
+                ...item,
+                item_image: item.item_image
+                    ? await getSignedImageUrl(item.item_image)
+                    : null,
+            }))
+        );
+
+
+        console.log(reportedItems);
 
         return NextResponse.json(
             {
                 sucess: true, message: "Reported Items fetched successfully",
-                items, nextSkip: limit + skip, limitReached: limit + skip >= Number(count)
+                items: reportedItems, nextSkip: limit + skip, limitReached: limit + skip >= Number(count)
             }, {
-                status: 200
-            }
+            status: 200
+        }
         );
     } catch (error: unknown) {
 
+        console.error(error);
         return NextResponse.json(
             { success: false, message: "Internal Server Error" },
             { status: 500 }

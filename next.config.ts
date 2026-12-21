@@ -6,7 +6,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "images.unsplash.com",
+        hostname: "br-bitter-cloud-bi895qoc.storage.c-5.ap-southeast-1.aws.neon.tech",
+        pathname: "/tlr-bucket/**",
       },
     ],
   },

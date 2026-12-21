@@ -1,6 +1,6 @@
 "use client";
 import TopSearch from "@/components/portal/TopSearch";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
     PanelsTopLeft,
     LayoutGrid,
@@ -9,12 +9,13 @@ import {
 import { NavOption } from "@/components/common/Dropdown";
 import Dropdown from "@/components/common/Dropdown";
 import Items from "@/components/portal/Items";
-
+import { useAuth } from "@/app/(protected)/AuthProvider";
+import { toast } from "sonner";
 
 type ViewMode = "post" | "grid" | "list";
-
 const HomePage = () => {
 
+    const { user } = useAuth();
     const [currFilter, setCurrFilter] = useState<"allI" | "lostI" | "foundI">("allI");
     const filters = [
         { id: "allI", name: "All Items", current: currFilter === "allI" },
@@ -23,6 +24,7 @@ const HomePage = () => {
     ];
 
     const [viewMode, setViewMode] = useState<ViewMode>("post");
+    const [items, setItems] = useState<any[] | null>(null);
     const viewOptions: NavOption[] = [
         {
             id: "post",
@@ -47,10 +49,38 @@ const HomePage = () => {
         }
     ];
 
+    const loadReports = async () => {
+
+        try {
+
+            const response = await fetch(`/api/report/${user.institution_id}?limit=10&skip=0`);
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                toast.error("Error fetching the reports!" + result.message);
+                return;
+            }
+
+            setItems(result.items);
+        } catch (error: unknown) {
+
+            if (error instanceof Error) {
+                toast.error("Error fetching the reports!" + error.message);
+            }
+        }
+    }
+
+
+    useEffect(() => {
+
+        loadReports();
+    }, []);
+
     return <section className="w-full md:w-[70%] overflow-scroll flex flex-col gap-5 p-5"
-    style={{
-        scrollbarWidth: "none"
-    }}>
+        style={{
+            scrollbarWidth: "none"
+        }}>
         <TopSearch displayOnly={true} />
         <div className="relative w-full flex gap-2 items-center">
             {filters.map((f) => <button key={f.id}
@@ -69,8 +99,18 @@ const HomePage = () => {
             </Dropdown>
         </div>
 
-        <Items />
+        {items?.map((item) => (
+            <div key={item.id}>
+                <Items item={item} />
+            </div>
+        ))}
 
+        <button type="button"
+            onClick={loadReports}
+            className="p-2 outline-none rounded-sm border border-accent 
+            bg-surface text-text">
+            Load More
+        </button>
     </section>
 }
 
