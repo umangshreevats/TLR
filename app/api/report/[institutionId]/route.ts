@@ -50,7 +50,7 @@ export async function GET(request: NextRequest,
         FROM public.reported_items
         WHERE institution_id = ${institutionId}
         AND (
-          name ILIKE ${`%${searchQuery}%`}
+          item_name ILIKE ${`%${searchQuery}%`}
           OR category::text ILIKE ${`%${searchQuery}%`}
         )
         ORDER BY created_at ${orderBy}
@@ -63,7 +63,7 @@ export async function GET(request: NextRequest,
         FROM public.reported_items
         WHERE institution_id = ${institutionId}
         AND (
-          name ILIKE ${`%${searchQuery}%`}
+          item_name ILIKE ${`%${searchQuery}%`}
           OR category::text ILIKE ${`%${searchQuery}%`}
         )
     `

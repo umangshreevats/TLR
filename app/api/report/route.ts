@@ -6,6 +6,22 @@ import { getSignedImageUrl } from "@/lib/getSignedImageUrl";
 
 
 
+export type Category =
+  | "electronics"
+  | "clothing"
+  | "accessories"
+  | "documents"
+  | "books"
+  | "stationery"
+  | "bags"
+  | "jewellery"
+  | "keys"
+  | "id_cards"
+  | "water_bottles"
+  | "sports_equipment"
+  | "other";
+
+
 // GET: /api/report
 export async function GET(request: NextRequest) {
 
@@ -105,6 +121,7 @@ export async function POST(request: NextRequest) {
         const location = body.get("location") as string;
         const date = body.get("date") as string;
         const image = body.get("item_image");
+        const category = body.get("category") as Category;
 
         let item_image: string | null = null;
 
@@ -147,8 +164,8 @@ export async function POST(request: NextRequest) {
         const [item] = await sql`
         INSERT INTO 
         public.reported_items 
-        (report_type, item_name, item_description, location, date, item_image, user_id, institution_id)
-        VALUES (${report_type}, ${item_name}, ${item_description}, ${location}, ${date}, ${item_image}, ${user.id}, ${user.institution_id})
+        (report_type, item_name, item_description, location, date, item_image, user_id, institution_id, category)
+        VALUES (${report_type}, ${item_name}, ${item_description}, ${location}, ${date}, ${item_image}, ${user.id}, ${user.institution_id}, ${category})
         RETURNING *`;
 
 

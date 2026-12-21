@@ -111,7 +111,7 @@ const HomePage = () => {
             </Dropdown>
         </div>
 
-        {items.length === 0 ? <div>There isn't seems to be anything here!</div> : 
+        {items.length === 0 ? <div className="w-full text-center">There isn't seems to be anything here!</div> : 
         <div className="flex flex-col gap-5">
             {items?.map((item) => (
                 <div key={item.id}>
@@ -125,7 +125,7 @@ const HomePage = () => {
             className="p-2 outline-none cursor-pointer rounded-sm border border-accent 
             bg-surface text-text">
             {loading ? "Loading..." : "Load More"}
-        </button> : <div>Limit Reached</div>}
+        </button> : <div className="w-full text-center">No more reports</div>}
     </section>
 }
 

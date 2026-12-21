@@ -4,7 +4,7 @@ import PortalFeature from "@/features/portal/PortalFeature";
 export default function PortalHomePage() {
 
 
-    return <div className="flex-1 flex">
+    return <div className="flex-1 flex flex-col-reverse md:flex-row">
         <HomePage />
         <PortalFeature />
     </div>

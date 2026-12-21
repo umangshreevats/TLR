@@ -4,9 +4,27 @@ import { Search, PackageCheck } from "lucide-react";
 import MyDatePicker from "@/components/common/MyDatePicker";
 import { toast } from "sonner";
 
+
+export type Category =
+  | "electronics"
+  | "clothing"
+  | "accessories"
+  | "documents"
+  | "books"
+  | "stationery"
+  | "bags"
+  | "jewellery"
+  | "keys"
+  | "id_cards"
+  | "water_bottles"
+  | "sports_equipment"
+  | "other";
+
+
 export type Item = {
     reporting_type: "lost" | "found",
     item_name: string,
+    category: Category,
     item_description: string,
     location: string,
     date: Date | null,
@@ -14,10 +32,25 @@ export type Item = {
 }
 const ReportItem = () => {
 
-
+    const categories = [
+        { value: "electronics", label: "Electronics" },
+        { value: "clothing", label: "Clothing" },
+        { value: "accessories", label: "Accessories" },
+        { value: "documents", label: "Documents" },
+        { value: "books", label: "Books" },
+        { value: "stationery", label: "Stationery" },
+        { value: "bags", label: "Bags" },
+        { value: "jewellery", label: "Jewellery" },
+        { value: "keys", label: "Keys" },
+        { value: "id_cards", label: "ID Cards" },
+        { value: "water_bottles", label: "Water Bottles" },
+        { value: "sports_equipment", label: "Sports Equipment" },
+        { value: "other", label: "Other" }
+    ];
     const [itemInfo, setItemInfo] = useState<Item>({
         reporting_type: "lost",
         item_name: "",
+        category: "other",
         item_description: "",
         location: "",
         date: null,
@@ -39,12 +72,14 @@ const ReportItem = () => {
 
             setLoading(true);
 
+            console.log(itemInfo);
             const formData = new FormData();
             formData.set("report_type", itemInfo.reporting_type);
             formData.set("item_name", itemInfo.item_name);
             formData.set("item_description", itemInfo.item_description);
             formData.set("location", itemInfo.location);
             formData.set("date", itemInfo.date.toISOString());
+            formData.set("category", itemInfo.category);
 
             if (itemInfo.item_image) {
                 formData.set("item_image", itemInfo.item_image);
@@ -71,6 +106,7 @@ const ReportItem = () => {
                 item_name: "",
                 item_description: "",
                 location: "",
+                category: "other",
                 date: null,
                 item_image: null
             });
@@ -146,13 +182,13 @@ const ReportItem = () => {
                     Upload
                 </label>
 
-                <input type="file" 
-                accept="image/jpeg, image/png, image/webp"
-                className="hidden" id="item-image" 
-                onChange={(e) => setItemInfo(prev => ({
-                    ...prev,
-                    item_image: e.target.files ? e.target.files[0] : null
-                }))} />
+                <input type="file"
+                    accept="image/jpeg, image/png, image/webp"
+                    className="hidden" id="item-image"
+                    onChange={(e) => setItemInfo(prev => ({
+                        ...prev,
+                        item_image: e.target.files ? e.target.files[0] : null
+                    }))} />
             </div>
 
             {/*Name*/}
@@ -169,6 +205,29 @@ const ReportItem = () => {
                     }))}
                     className="w-full p-3 outline-none rounded-sm bg-surface border border-accent"
                     placeholder="What you found?" />
+            </div>
+
+
+            {/* Category */}
+            <div className="w-full flex flex-col gap-5">
+                <h2 className="w-full font-bold text-text text-2xl">
+                    Item Category
+                </h2>
+
+                <select
+                    value={itemInfo.category}
+                    onChange={(e) => setItemInfo(prev => ({
+                        ...prev,
+                        category: (e.target.value as Category)
+                    }))}
+                    className="w-full p-3 outline-none rounded-sm bg-surface border border-accent text-text"
+                >
+                    {categories.map(category => (
+                        <option key={category.value} value={category.value}>
+                            {category.label}
+                        </option>
+                    ))}
+                </select>
             </div>
 
             {/*Description*/}
