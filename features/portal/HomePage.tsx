@@ -1,6 +1,6 @@
 "use client";
 import TopSearch from "@/components/portal/TopSearch";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import {
     PanelsTopLeft,
     LayoutGrid,
@@ -24,7 +24,11 @@ const HomePage = () => {
     ];
 
     const [viewMode, setViewMode] = useState<ViewMode>("post");
-    const [items, setItems] = useState<any[] | null>(null);
+    const [items, setItems] = useState<any[]>([]);
+    const [limitReached, setLimitReached] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [skip, setSkip] = useState(0);
+    const hasFetched = useRef(false);
     const viewOptions: NavOption[] = [
         {
             id: "post",
@@ -51,9 +55,10 @@ const HomePage = () => {
 
     const loadReports = async () => {
 
+        setLoading(true);
         try {
 
-            const response = await fetch(`/api/report/${user.institution_id}?limit=10&skip=0`);
+            const response = await fetch(`/api/report/${user.institution_id}?limit=10&skip=${skip}`);
 
             const result = await response.json();
 
@@ -62,18 +67,25 @@ const HomePage = () => {
                 return;
             }
 
-            setItems(result.items);
+            setItems(prev => [...prev, ...result.items]);
+            setSkip(prev => prev + result.nextSkip);
+            setLimitReached(result.limitReached);
         } catch (error: unknown) {
 
             if (error instanceof Error) {
                 toast.error("Error fetching the reports!" + error.message);
             }
+        } finally {
+            setLoading(false);
         }
     }
 
 
     useEffect(() => {
 
+        if (hasFetched.current) return;
+
+        hasFetched.current = true;
         loadReports();
     }, []);
 
@@ -99,18 +111,21 @@ const HomePage = () => {
             </Dropdown>
         </div>
 
-        {items?.map((item) => (
-            <div key={item.id}>
-                <Items item={item} />
-            </div>
-        ))}
+        {items.length === 0 ? <div>There isn't seems to be anything here!</div> : 
+        <div className="flex flex-col gap-5">
+            {items?.map((item) => (
+                <div key={item.id}>
+                    <Items item={item} />
+                </div>
+            ))}
+        </div>}
 
-        <button type="button"
-            onClick={loadReports}
-            className="p-2 outline-none rounded-sm border border-accent 
+        {!limitReached ? <button disabled={loading || limitReached} type="button"
+            onClick={async () => await loadReports()}
+            className="p-2 outline-none cursor-pointer rounded-sm border border-accent 
             bg-surface text-text">
-            Load More
-        </button>
+            {loading ? "Loading..." : "Load More"}
+        </button> : <div>Limit Reached</div>}
     </section>
 }
 

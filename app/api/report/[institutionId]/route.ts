@@ -40,6 +40,7 @@ export async function GET(request: NextRequest,
         const limit = Number(searchParams.get("limit")) || 10;
         const skip = Number(searchParams.get("skip")) || 0;
         const order = (searchParams.get("order") || "asc") as ("asc" | "desc");
+        const searchQuery = searchParams.get("search-query") || "";
 
 
         const orderBy = order === "asc" ? sql`ASC` : sql`DESC`;
@@ -48,6 +49,10 @@ export async function GET(request: NextRequest,
         SELECT *
         FROM public.reported_items
         WHERE institution_id = ${institutionId}
+        AND (
+          name ILIKE ${`%${searchQuery}%`}
+          OR category::text ILIKE ${`%${searchQuery}%`}
+        )
         ORDER BY created_at ${orderBy}
         LIMIT ${limit}
         OFFSET ${skip}
@@ -57,6 +62,10 @@ export async function GET(request: NextRequest,
         SELECT COUNT(*) AS count
         FROM public.reported_items
         WHERE institution_id = ${institutionId}
+        AND (
+          name ILIKE ${`%${searchQuery}%`}
+          OR category::text ILIKE ${`%${searchQuery}%`}
+        )
     `
         ]);
 
@@ -76,7 +85,7 @@ export async function GET(request: NextRequest,
         return NextResponse.json(
             {
                 sucess: true, message: "Reported Items fetched successfully",
-                items: reportedItems, nextSkip: limit + skip, limitReached: limit + skip >= Number(count)
+                items: reportedItems, nextSkip: limit + skip, limitReached: items.length + skip >= Number(count[0].count)
             }, {
             status: 200
         }

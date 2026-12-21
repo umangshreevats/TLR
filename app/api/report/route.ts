@@ -2,8 +2,83 @@ import { NextRequest, NextResponse } from "next/server";
 import { sql } from "@/lib/db";
 import { requireAuth } from "@/lib/auth/require-auth";
 import { uploadImage } from "@/lib/upload-image";
+import { getSignedImageUrl } from "@/lib/getSignedImageUrl";
 
 
+
+// GET: /api/report
+export async function GET(request: NextRequest) {
+
+    try {
+
+        const user = await requireAuth();
+
+
+        if (!user) {
+
+            return NextResponse.json(
+                { message: "Unauthorized", success: false },
+                { status: 401 }
+            );
+
+        }
+
+        const searchParams = request.nextUrl.searchParams;
+
+        const limit = Number(searchParams.get("limit")) || 10;
+        const skip = Number(searchParams.get("skip")) || 0;
+        const order = (searchParams.get("order") || "asc") as ("asc" | "desc");
+
+
+        const orderBy = order === "asc" ? sql`ASC` : sql`DESC`;
+        const [items, count] = await Promise.all([
+            sql`
+                SELECT *
+                FROM public.reported_items
+                WHERE user_id = ${user.id}
+                ORDER BY created_at ${orderBy}
+                LIMIT ${limit}
+                OFFSET ${skip}
+            `,
+
+            sql`
+                SELECT COUNT(*) AS count
+                FROM public.reported_items
+                WHERE user_id = ${user.id}
+            `
+        ]);
+
+        console.log(items);
+        const reportedItems = await Promise.all(
+            items.map(async (item) => ({
+                ...item,
+                item_image: item.item_image
+                    ? await getSignedImageUrl(item.item_image)
+                    : null,
+            }))
+        );
+
+
+        console.log(reportedItems);
+
+        return NextResponse.json(
+            {
+                sucess: true, message: "Reported Items fetched successfully",
+                items: reportedItems, nextSkip: limit + skip, limitReached: items.length + skip >= Number(count[0].count)
+            }, {
+            status: 200
+        }
+        );
+    } catch (error: unknown) {
+
+        console.error(error);
+
+        return NextResponse.json(
+            { success: false, message: "Internal Server Error" },
+            { status: 500 }
+        );
+    }
+}
 
 // POST: /api/report
 export async function POST(request: NextRequest) {
