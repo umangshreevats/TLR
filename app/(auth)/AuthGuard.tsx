@@ -8,9 +8,9 @@ export default async function AuthGuard({
 }) {
     const { data: session } = await auth.getSession();
 
-    if (session?.user) {
-        redirect("/portal");
-    }
+    // if (session?.user) {
+    //     redirect("/portal");
+    // }
 
     return <>{children}</>;
 }

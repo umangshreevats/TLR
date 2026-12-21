@@ -3,6 +3,8 @@ import { sql } from "@/lib/db";
 import { requireAuth } from "@/lib/auth/require-auth";
 import { uploadImage } from "@/lib/upload-image";
 
+
+
 // POST: /api/report
 export async function POST(request: NextRequest) {
 
@@ -70,8 +72,8 @@ export async function POST(request: NextRequest) {
         const [item] = await sql`
         INSERT INTO 
         public.reported_items 
-        (report_type, item_name, item_description, location, date, item_image, user_id)
-        VALUES (${report_type}, ${item_name}, ${item_description}, ${location}, ${date}, ${item_image}, ${user.id})
+        (report_type, item_name, item_description, location, date, item_image, user_id, institution_id)
+        VALUES (${report_type}, ${item_name}, ${item_description}, ${location}, ${date}, ${item_image}, ${user.id}, ${user.institution_id})
         RETURNING *`;
 
 
