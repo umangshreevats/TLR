@@ -3,11 +3,9 @@ import { sql } from "@/lib/db";
 import { requireAuth } from "@/lib/auth/require-auth";
 
 
-
+// GET: /api/report/:institutionId
 export async function GET(request: NextRequest,
     { params }: { params: Promise<{ institutionId?: string }> }) {
-
-
     try {
 
         const user = await requireAuth();
@@ -27,6 +25,14 @@ export async function GET(request: NextRequest,
                 { success: false, message: "Instution Id is required" },
                 { status: 400 }
             );
+        }
+
+        if(institutionId !== user.institution_id) {
+
+            return NextResponse.json(
+                { success: false, message: "Forbidden" },
+                { status: 403 }
+            )
         }
 
         const searchParams = request.nextUrl.searchParams;
@@ -60,6 +66,6 @@ export async function GET(request: NextRequest,
         return NextResponse.json(
             { success: false, message: "Internal Server Error" },
             { status: 500 }
-        )
+        );
     }
 }
