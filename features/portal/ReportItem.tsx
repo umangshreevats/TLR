@@ -30,9 +30,9 @@ export type Item = {
     date: Date | null,
     item_image: File | null
 }
-const ReportItem = () => {
 
-    const categories = [
+
+export const categories = [
         { value: "electronics", label: "Electronics" },
         { value: "clothing", label: "Clothing" },
         { value: "accessories", label: "Accessories" },
@@ -46,7 +46,8 @@ const ReportItem = () => {
         { value: "water_bottles", label: "Water Bottles" },
         { value: "sports_equipment", label: "Sports Equipment" },
         { value: "other", label: "Other" }
-    ];
+];
+const ReportItem = () => {
     const [itemInfo, setItemInfo] = useState<Item>({
         reporting_type: "lost",
         item_name: "",
