@@ -43,7 +43,8 @@ export type Item = {
     item_description: string,
     location: string,
     date: Date | null,
-    item_image: File | null
+    item_image: File | null,
+    next_step: string;
 }
 
 
@@ -72,7 +73,8 @@ const ReportItem = () => {
         item_description: "",
         location: "",
         date: null,
-        item_image: null
+        item_image: null,
+        next_step: ""
     });
     const [loading, setLoading] = useState(false);
 
@@ -98,6 +100,7 @@ const ReportItem = () => {
             formData.set("location", itemInfo.location);
             formData.set("date", itemInfo.date.toISOString());
             formData.set("category", itemInfo.category);
+            formData.set("next_step", itemInfo.next_step);
 
             if (itemInfo.item_image) {
                 formData.set("item_image", itemInfo.item_image);
@@ -126,7 +129,8 @@ const ReportItem = () => {
                 location: "",
                 category: "other",
                 date: null,
-                item_image: null
+                item_image: null,
+                next_step: ""
             });
         } catch (error: unknown) {
 
@@ -262,6 +266,24 @@ const ReportItem = () => {
                     }))}
                     className="w-full p-3 outline-none h-64 rounded-sm bg-surface border border-accent"
                     placeholder="Write description about the item?" />
+            </div>
+
+
+            {/*Next Step*/}
+            <div className="w-full flex flex-col gap-5">
+                <h2 className="w-full font-bold text-text text-2xl">
+                    {itemInfo.reporting_type === "lost" ?
+                    "How to inform?" : "Where to recover?"}
+                </h2>
+
+                <textarea
+                    value={itemInfo.next_step}
+                    onChange={(e) => setItemInfo(prev => ({
+                        ...prev,
+                        next_step: e.target.value
+                    }))}
+                    className="w-full p-3 outline-none h-64 rounded-sm bg-surface border border-accent"
+                    placeholder="Tell what to do for the recovery of the item" />
             </div>
 
             {/*Location*/}

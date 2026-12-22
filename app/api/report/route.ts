@@ -122,6 +122,7 @@ export async function POST(request: NextRequest) {
         const date = body.get("date") as string;
         const image = body.get("item_image");
         const category = body.get("category") as Category;
+        const next_step = body.get("next_step") as string;
 
         let item_image: string | null = null;
 
@@ -164,8 +165,8 @@ export async function POST(request: NextRequest) {
         const [item] = await sql`
         INSERT INTO 
         public.reported_items 
-        (report_type, item_name, item_description, location, date, item_image, user_id, institution_id, category)
-        VALUES (${report_type}, ${item_name}, ${item_description}, ${location}, ${date}, ${item_image}, ${user.id}, ${user.institution_id}, ${category})
+        (report_type, item_name, item_description, location, date, item_image, user_id, institution_id, category, next_steps)
+        VALUES (${report_type}, ${item_name}, ${item_description}, ${location}, ${date}, ${item_image}, ${user.id}, ${user.institution_id}, ${category}, ${next_step})
         RETURNING *`;
 
 

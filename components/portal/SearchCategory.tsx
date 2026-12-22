@@ -33,7 +33,7 @@ const SearchCategory = ({ category, setCategory }: {
                                 justify-center rounded-md
                                 flex-col
                                 cursor-pointer
-                            ${cat.value === category ? "bg-accent text-surface-surface border border-surface-surface" : 
+                            ${cat.value === category ? "bg-accent text-surface border-2 border-surface" : 
                                 "bg-secondary-accent text-surface"}
                                 `}
                         >

@@ -7,10 +7,13 @@ import Items from "@/components/portal/Items";
 const SearchPageFeatures = ({ items }: { items?: any }) => {
 
     const [category, setCategory] = useState<Category>("other");
-    return <div className="w-full flex flex-col min-w-0 gap-5">
+    return <div className="w-full flex flex-col min-w-0 gap-5  overflow-auto"
+    style={{
+        scrollbarWidth: "auto"
+    }}>
         <SearchCategory category={category} setCategory={setCategory} />
 
-        {items && <div className="w-full flex flex-col items-center gap-5 overflow-scroll"
+        {items && <div className="w-full flex flex-col items-center gap-5"
         style={{
             scrollbarWidth: "none"
         }}>

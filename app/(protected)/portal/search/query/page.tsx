@@ -47,6 +47,8 @@ export default async function SearchQuery(
         }))
     );
 
+    console.log(reportedItems);
+
     return <div className="flex-1 w-full min-w-0 p-5 flex flex-col gap-5 items-center">
         <TopSearch />
         <SearchPageFeatures items={reportedItems ?? []} />

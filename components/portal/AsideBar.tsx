@@ -5,11 +5,13 @@ import { usePathname } from "next/navigation";
 import { ClipboardList, FilePlus, LogOut, House, Search } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-
+import { useAuth } from "@/app/(protected)/AuthProvider";
 
 
 const AsideBar = () => {
 
+
+    const { user } = useAuth();
     const pathname = usePathname();
     const current = pathname.split("/")[2];
     const asideOptions = [
@@ -43,21 +45,13 @@ const AsideBar = () => {
 
         {/* Profile Details */}
         <div className="mt-50 flex items-center gap-3">
-            <div className="relative h-11 w-11 shrink-0 rounded-full overflow-hidden">
-                <Image
-                    src="/default-avatar.png"
-                    alt="Profile"
-                    fill
-                    className="object-cover"
-                />
+            <div className="relative h-11 w-11 shrink-0 font-bold items-center justify-center flex rounded-full overflow-hidden bg-accent text-surface">
+                {user.name[0].toUpperCase()}
             </div>
 
             <div className="flex flex-col min-w-0">
                 <span className="text-sm font-semibold truncate">
-                    Someone
-                </span>
-                <span className="text-xs text-muted truncate">
-                    Student
+                    {user.name}
                 </span>
             </div>
         </div>

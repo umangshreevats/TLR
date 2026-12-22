@@ -21,11 +21,12 @@ const Items = ({ item }: { item: any }) => {
                 {item.report_type === "lost" ? "Lost" : "Found"}
             </span>
         </div>
-        {item.item_image && <Image src={item.item_image}
+        {item.item_image && <Image
+            src={item.item_image}
             alt="Watch"
             width={400}
-            height={500}
-            className="w-full h-48 object-cover rounded-md"
+            height={300}
+            className="w-full h-auto object-contain rounded-md"
         />}
 
         <h3 className="font-bold text-text text-2xl">
