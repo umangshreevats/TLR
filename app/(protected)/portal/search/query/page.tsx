@@ -7,7 +7,7 @@ import { getSignedImageUrl } from "@/lib/getSignedImageUrl";
 
 export default async function SearchQuery(
     { searchParams }:
-        { searchParams: Promise<{ page?: string, query?: string, category?: Category }> }
+        { searchParams: Promise<{ page?: string, query?: string, category?: Category, filter?: "all" | "lost" | "found", order: "asc" | "desc" }> }
 ) {
 
 
@@ -22,22 +22,68 @@ export default async function SearchQuery(
     const queries = await searchParams;
 
 
-    const { page, query, category } = queries;
+    const { page, query, category, filter, order } = queries;
 
     const limit = 10;
     const currentPage = Math.max(1, Number(page) || 1);
     const offset = (currentPage - 1) * limit;
 
 
-    const items = await sql`
-    SELECT *
-    FROM public.reported_items
-    WHERE institution_id = ${user.institution_id}
-    AND ( item_name ILIKE ${`%${query}%`} OR item_description ILIKE ${`%${query}%`})
-    ORDER BY created_at DESC
-    LIMIT ${limit}
-    OFFSET ${offset}
-    `;
+    const [items, count] = await Promise.all([
+        sql`
+        SELECT
+            ri.*,
+            CASE
+                WHEN u.id IS NOT NULL THEN
+                    json_build_object(
+                        'id', u.id,
+                        'name', u.name,
+                        'email', u.email
+                    )
+                ELSE NULL
+            END AS user
+        FROM public.reported_items ri
+        LEFT JOIN public.users u
+            ON ri.user_id::text = u.id
+        WHERE ri.institution_id = ${user.institution_id}
+        AND (
+            ${filter ?? "all"} = 'all'
+            OR ri.report_type::text = ${filter ?? "all"}
+        )
+        AND (
+            ${category ?? "other"} = 'other'
+            OR ri.category = ${category ?? "other"}::item_category
+        )
+        AND (
+            ri.item_name ILIKE ${`%${query ?? ""}%`}
+            OR ri.item_description ILIKE ${`%${query ?? ""}%`}
+        )
+        ORDER BY ri.created_at DESC
+        LIMIT ${limit}
+        OFFSET ${offset}
+    `,
+
+        sql`
+        SELECT COUNT(*) AS total
+        FROM public.reported_items ri
+        WHERE ri.institution_id = ${user.institution_id}
+        AND (
+            ${filter ?? "all"} = 'all'
+            OR ri.report_type::text = ${filter ?? "all"}
+        )
+        AND (
+            ${category ?? "other"} = 'other'
+            OR ri.category = ${category ?? "other"}::item_category
+        )
+        AND (
+            ri.item_name ILIKE ${`%${query ?? ""}%`}
+            OR ri.item_description ILIKE ${`%${query ?? ""}%`}
+        )
+    `
+    ]);
+
+    const totalItems = Number(count[0].total);
+    const totalPages = Math.ceil(totalItems / limit);
     const reportedItems = await Promise.all(
         items.map(async (item) => ({
             ...item,
@@ -51,6 +97,7 @@ export default async function SearchQuery(
 
     return <div className="flex-1 w-full min-w-0 p-5 flex flex-col gap-5 items-center">
         <TopSearch />
-        <SearchPageFeatures items={reportedItems ?? []} />
+        <SearchPageFeatures query={query ?? ""} selectedCategory={category ?? "other"} page={page ?? "1"} items={reportedItems ?? []} filter={filter ?? "all"} order={order ?? "asc"}
+            totalPages={totalPages} />
     </div>
 }

@@ -108,9 +108,6 @@ const Items = ({ item }: { item: any }) => {
 
 
         <div className="w-full flex flex-row-reverse gap-5">
-            <button type="button" className="cursor-pointer hover:text-accent text-secondary-text">
-                <MessageSquareText size={20} />
-            </button>
 
 
             {user.id === item.user.id && <button type="button" 

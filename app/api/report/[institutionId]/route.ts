@@ -40,8 +40,10 @@ export async function GET(request: NextRequest,
         const limit = Number(searchParams.get("limit")) || 10;
         const skip = Number(searchParams.get("skip")) || 0;
         const order = (searchParams.get("order") || "asc") as ("asc" | "desc");
+        const filter = (searchParams.get("filter") || "all") as ("lost" | "found" | "all");
         const searchQuery = searchParams.get("search-query") || "";
 
+        console.log("Filter received:", filter);
 
         const orderBy = order === "asc" ? sql`ASC` : sql`DESC`;
         const [items, count] = await Promise.all([
@@ -62,6 +64,10 @@ export async function GET(request: NextRequest,
             ON ri.user_id::text = u.id
         WHERE ri.institution_id = ${institutionId}::uuid
         AND (
+            ${filter} = 'all'
+            OR ri.report_type::text = ${filter}
+        )
+        AND (
             ri.item_name ILIKE ${`%${searchQuery}%`}
             OR ri.category::text ILIKE ${`%${searchQuery}%`}
         )
@@ -74,6 +80,10 @@ export async function GET(request: NextRequest,
         SELECT COUNT(*) AS count
         FROM public.reported_items
         WHERE institution_id = ${institutionId}::uuid
+        AND (
+            ${filter} = 'all'
+            OR report_type::text = ${filter}
+        )
         AND (
             item_name ILIKE ${`%${searchQuery}%`}
             OR category::text ILIKE ${`%${searchQuery}%`}

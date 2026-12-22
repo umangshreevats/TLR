@@ -1,11 +1,17 @@
 import HomePage from "@/features/portal/HomePage";
 import PortalFeature from "@/features/portal/PortalFeature";
 
-export default function PortalHomePage() {
+export default async function PortalHomePage({
+    searchParams
+}: {
+    searchParams: Promise<{
+        filter?: "lost" | "found" | "all";
+        order?: "asc" | "desc";
+    }>
+}) {
+    const { filter, order } = await searchParams;
 
-
-    return <div className="flex-1 flex flex-col-reverse md:flex-row">
-        <HomePage />
-        <PortalFeature />
-    </div>
+    return (
+        <HomePage filter={filter} order={order} />
+    );
 }

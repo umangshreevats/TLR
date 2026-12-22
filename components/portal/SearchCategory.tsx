@@ -1,14 +1,17 @@
 "use client";
 
 import { type Category, categories } from "@/features/portal/ReportItem";
-import { SetStateAction } from "react";
+import { useRouter } from "next/navigation";
 
 
 
 
-const SearchCategory = ({ category, setCategory }: {
+const SearchCategory = ({ category, query, page, filter, order }: {
     category: Category,
-    setCategory: React.Dispatch<SetStateAction<Category>>
+    query: string,
+    page: string,
+    filter: "all" | "lost" | "found",
+    order: "asc" | "desc"
 }) => {
 
     return (
@@ -28,7 +31,9 @@ const SearchCategory = ({ category, setCategory }: {
                         return <button
                             key={cat.value}
                             type="button"
-                            onClick={() => setCategory(cat.value as Category)}
+                            onClick={() => {
+                                window.location.replace(`/portal/search/query?query=${query}&category=${cat.value}&page=${page}&filter=${filter}&order=${order || "asc"}`);
+                            }}
                             className={`size-30 shrink-0 p-2 flex items-center 
                                 justify-center rounded-md
                                 flex-col
