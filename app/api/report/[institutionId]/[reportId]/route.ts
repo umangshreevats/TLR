@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAuth } from "@/lib/auth/require-auth";
 import { sql } from "@/lib/db";
+import { deleteImage } from "@/lib/delete-image";
 
 
 
@@ -31,7 +32,7 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
             );
         }
 
-        if(institutionId !== user.instition_id) {
+        if(institutionId !== user.institution_id) {
 
             return NextResponse.json(
                 { message: "Forbidden", success: false },
@@ -49,8 +50,23 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
 
 
         const [report] = await sql`
-        SELECT id FROM public.reported_items
+        SELECT (id, item_image) FROM public.reported_items
         WHERE id=${reportId} AND institution_id = ${institutionId} AND user_id = ${user.id}`
+
+
+        if(report.item_image) {
+
+            const deleted = await deleteImage(report.item_image);
+
+            if(!deleted) {
+
+                return NextResponse.json(
+                    { message: "Internal Server Error", success: false },
+                    { status: 500 }
+                );
+            } 
+        }
+
 
         if(!report) {
 
@@ -62,7 +78,7 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
 
 
         await sql`DELETE FROM public.reported_items
-        WHERE id = ${reportId} AND instition_id = ${institutionId}`;
+        WHERE id = ${reportId} AND institution_id = ${institutionId}`;
 
 
         return NextResponse.json(

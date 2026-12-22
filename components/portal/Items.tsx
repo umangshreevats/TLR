@@ -1,18 +1,53 @@
 'use client';
 import Image from "next/image";
-import { MapPin, Calendar, MessageSquareText, Tags } from "lucide-react";
+import { MapPin, Calendar, MessageSquareText, Tags, CheckCheck } from "lucide-react";
+import { useAuth } from "@/app/(protected)/AuthProvider";
+import { useState } from "react";
+import { toast } from "sonner";
+
+
 
 const Items = ({ item }: { item: any }) => {
 
 
-    return <div className="w-full shadow-[0_0_0_1px_rgba(100,100,100,0.18)] bg-surface rounded-md p-5 flex flex-col flex-wrap gap-3">
+    const { user } = useAuth();
+    const [resolved, setResolved] = useState(false);
+
+    const resolveItem = async () => {
+
+        try {
+
+            setResolved(true);
+
+            const response = await fetch(`/api/report/${item.institution_id}/${item.id}`, {
+                method: "DELETE"
+            });
+
+            const result = await response.json();
+            if(!response.ok) {
+                console.error(result);
+                return;
+            }
+
+            toast.success("Report resolved successfully!");
+        } catch (error: unknown) {
+
+            if(error instanceof Error) {
+                console.error(error);
+            }
+        }
+    }
+
+    return <div className={`${resolved && "hidden"} w-full shadow-[0_0_0_1px_rgba(100,100,100,0.18)] 
+        bg-surface rounded-md p-5 flex flex-col flex-wrap gap-3`}>
 
         <div className="relative w-full flex gap-5">
             <p className="w-full text-text py-2">
                 <span className="font-bold text-secondary-accent">
                     {"Reported By: "}
                 </span>
-                Someone
+                {item.user.name}  |  {item.user.email}
+
             </p>
 
 
@@ -35,6 +70,11 @@ const Items = ({ item }: { item: any }) => {
 
         <p className="text-secondary-text">
             {item.item_description}
+        </p>
+
+
+        <p className="text-secondary-text">
+            {item.next_steps}
         </p>
 
         <p className="w-full text-text">
@@ -66,9 +106,19 @@ const Items = ({ item }: { item: any }) => {
             {item.category}
         </p>
 
-        <button type="button" className="cursor-pointer w-full flex flex-row-reverse hover:text-accent text-secondary-text">
-            <MessageSquareText size={20} />
-        </button>
+
+        <div className="w-full flex flex-row-reverse gap-5">
+            <button type="button" className="cursor-pointer hover:text-accent text-secondary-text">
+                <MessageSquareText size={20} />
+            </button>
+
+
+            {user.id === item.user.id && <button type="button" 
+            onClick={resolveItem}
+            className="cursor-pointer hover:text-accent text-secondary-text">
+                <CheckCheck size={20} />
+            </button>}
+        </div>
     </div>
 }
 

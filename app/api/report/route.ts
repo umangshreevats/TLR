@@ -49,9 +49,20 @@ export async function GET(request: NextRequest) {
         const orderBy = order === "asc" ? sql`ASC` : sql`DESC`;
         const [items, count] = await Promise.all([
             sql`
-                SELECT *
-                FROM public.reported_items
-                WHERE user_id = ${user.id}
+                SELECT ri.*,
+            CASE
+                WHEN u.id IS NOT NULL THEN
+                    json_build_object(
+                        'id', u.id,
+                        'name', u.name,
+                        'email', u.email
+                    )
+                ELSE NULL
+            END AS user
+        FROM public.reported_items ri
+        LEFT JOIN public.users u
+            ON ri.user_id::text = u.id
+                WHERE ri.user_id = ${user.id}
                 ORDER BY created_at ${orderBy}
                 LIMIT ${limit}
                 OFFSET ${skip}
@@ -117,7 +128,7 @@ export async function POST(request: NextRequest) {
 
         const report_type = body.get("report_type") as ("lost" | "found");
         const item_name = body.get("item_name") as string;
-        const item_description = body.get("item_descrption") as string;
+        const item_description = body.get("item_description") as string;
         const location = body.get("location") as string;
         const date = body.get("date") as string;
         const image = body.get("item_image");

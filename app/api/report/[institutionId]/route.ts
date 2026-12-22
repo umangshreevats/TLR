@@ -46,14 +46,26 @@ export async function GET(request: NextRequest,
         const orderBy = order === "asc" ? sql`ASC` : sql`DESC`;
         const [items, count] = await Promise.all([
             sql`
-        SELECT *
-        FROM public.reported_items
-        WHERE institution_id = ${institutionId}
+        SELECT
+            ri.*,
+            CASE
+                WHEN u.id IS NOT NULL THEN
+                    json_build_object(
+                        'id', u.id,
+                        'name', u.name,
+                        'email', u.email
+                    )
+                ELSE NULL
+            END AS user
+        FROM public.reported_items ri
+        LEFT JOIN public.users u
+            ON ri.user_id::text = u.id
+        WHERE ri.institution_id = ${institutionId}::uuid
         AND (
-          item_name ILIKE ${`%${searchQuery}%`}
-          OR category::text ILIKE ${`%${searchQuery}%`}
+            ri.item_name ILIKE ${`%${searchQuery}%`}
+            OR ri.category::text ILIKE ${`%${searchQuery}%`}
         )
-        ORDER BY created_at ${orderBy}
+        ORDER BY ri.created_at ${orderBy}
         LIMIT ${limit}
         OFFSET ${skip}
     `,
@@ -61,15 +73,14 @@ export async function GET(request: NextRequest,
             sql`
         SELECT COUNT(*) AS count
         FROM public.reported_items
-        WHERE institution_id = ${institutionId}
+        WHERE institution_id = ${institutionId}::uuid
         AND (
-          item_name ILIKE ${`%${searchQuery}%`}
-          OR category::text ILIKE ${`%${searchQuery}%`}
+            item_name ILIKE ${`%${searchQuery}%`}
+            OR category::text ILIKE ${`%${searchQuery}%`}
         )
     `
         ]);
 
-        console.log(items);
         const reportedItems = await Promise.all(
             items.map(async (item) => ({
                 ...item,
