@@ -1,16 +1,21 @@
 import { Suspense } from "react";
 import AuthGuard from "./AuthGuard";
+import { redirect } from "next/navigation";
+import { auth } from "@/lib/auth/server";
 
-export default function AuthLayout({
+
+
+export const instant = false;
+export default async function AuthLayout({
     children,
 }: {
     children: React.ReactNode;
 }) {
-    return (
-        <Suspense fallback={<div>Checking authentication...</div>}>
-            <AuthGuard>
-                {children}
-            </AuthGuard>
-        </Suspense>
-    );
+    const { data: session } = await auth.getSession();
+
+    if (session?.user) {
+        redirect("/portal");
+    }
+
+    return <>{children}</>;
 }

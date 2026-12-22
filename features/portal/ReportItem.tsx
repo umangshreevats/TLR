@@ -1,6 +1,21 @@
 "use client";
 import { useState } from "react";
-import { Search, PackageCheck } from "lucide-react";
+import { Search, PackageCheck,
+    Laptop,
+    Shirt,
+    Watch,
+    FileText,
+    BookOpen,
+    PenLine,
+    Backpack,
+    Gem,
+    KeyRound,
+    IdCard,
+    Droplets,
+    Dumbbell,
+    Package,
+ } from "lucide-react";
+
 import MyDatePicker from "@/components/common/MyDatePicker";
 import { toast } from "sonner";
 
@@ -33,20 +48,22 @@ export type Item = {
 
 
 export const categories = [
-        { value: "electronics", label: "Electronics" },
-        { value: "clothing", label: "Clothing" },
-        { value: "accessories", label: "Accessories" },
-        { value: "documents", label: "Documents" },
-        { value: "books", label: "Books" },
-        { value: "stationery", label: "Stationery" },
-        { value: "bags", label: "Bags" },
-        { value: "jewellery", label: "Jewellery" },
-        { value: "keys", label: "Keys" },
-        { value: "id_cards", label: "ID Cards" },
-        { value: "water_bottles", label: "Water Bottles" },
-        { value: "sports_equipment", label: "Sports Equipment" },
-        { value: "other", label: "Other" }
-];
+    { value: "electronics", label: "Electronics", icon: Laptop },
+    { value: "clothing", label: "Clothing", icon: Shirt },
+    { value: "accessories", label: "Accessories", icon: Watch },
+    { value: "documents", label: "Documents", icon: FileText },
+    { value: "books", label: "Books", icon: BookOpen },
+    { value: "stationery", label: "Stationery", icon: PenLine },
+    { value: "bags", label: "Bags", icon: Backpack },
+    { value: "jewellery", label: "Jewellery", icon: Gem },
+    { value: "keys", label: "Keys", icon: KeyRound },
+    { value: "id_cards", label: "ID Cards", icon: IdCard },
+    { value: "water_bottles", label: "Water Bottles", icon: Droplets },
+    { value: "sports_equipment", label: "Sports Equipment", icon: Dumbbell },
+    { value: "other", label: "Other", icon: Package },
+] as const;
+
+
 const ReportItem = () => {
     const [itemInfo, setItemInfo] = useState<Item>({
         reporting_type: "lost",
