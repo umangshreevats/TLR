@@ -4,10 +4,9 @@ Platform made to help track lost or found items for a school/college campus. Des
 
 
 ## For review:
-- While creating the account make sure to type in school/collage ids for registering to that campus’s portal here are the two test college and school ids in the database:
-  - Collage: JECRC-JPR-2026
-  - School: DPS-JPR-2026
-- After completing the registration process, you will be driven to the portal page of that particular institution, where you can find the list of lost/found items on the home page.
+- Use this to login: reviewer@tlr.com | 12345678
+- You will be driven to the portal page of that school, where you can find the list of lost/found items on the home page.
+- **note that you can not create new school/collage until next update that I will do after exams**
 - Since there is not much of the items added, you can add your own lost and found items.
 - You can create new reports, give information about them, write down where to recover, how to contact them, and also add pictures of the items.
 
