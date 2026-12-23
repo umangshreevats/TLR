@@ -1,8 +1,5 @@
-import { Suspense } from "react";
-import AuthGuard from "./AuthGuard";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth/server";
-
 
 
 export const instant = false;
@@ -17,5 +14,7 @@ export default async function AuthLayout({
         redirect("/portal");
     }
 
-    return <>{children}</>;
+    return <>
+        {children}
+    </>;
 }

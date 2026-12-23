@@ -3,14 +3,14 @@
 import AppInfo from "@/components/landing/AppInfo";
 import Login from "@/components/landing/Login";
 import Register from "@/components/landing/Register";
+import Footer from "./Footer";
 
 
 const AuthPage = ({ newUser }: { newUser: boolean }) => {
 
 
     return (
-        <div className="w-screen h-screen md:overflow-y-hidden 
-        flex flex-col md:flex-row gap-0"
+        <div className="w-screen min-h-screen md:overflow-y-hidden flex flex-col items-center"
             style={{
                 background: `
             linear-gradient(
@@ -23,8 +23,13 @@ const AuthPage = ({ newUser }: { newUser: boolean }) => {
             )
         `
             }}>
-            <AppInfo />
-            {newUser ? <Register /> : <Login />}
+            <div className="flex flex-col md:pt-20 md:flex-row md:gap-50">
+                <AppInfo />
+                {newUser ? <Register /> : <Login />}
+            </div>
+
+            <div className="flex-1"></div>
+            <Footer />
         </ div>
     );
 }

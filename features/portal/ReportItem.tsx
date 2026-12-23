@@ -199,10 +199,19 @@ const ReportItem = () => {
             {/*Item Image*/}
             <div className="w-full p-5 gap-2 rounded-md border-2 border-dashed border-accent 
             bg-secondary-accent text-surface flex items-center justify-center flex-col">
-                Upload Image (optional)
-                <label className="p-2 rounded-md bg-accent text-surface" htmlFor="item-image">
+                {itemInfo.item_image ? "Image Uploaded(tap upload to replace, and remove to remove it)" : "Upload Image (optional)"}
+                <label className="p-2 rounded-md bg-accent text-surface cursor-pointer" htmlFor="item-image">
                     Upload
                 </label>
+
+                {itemInfo.item_image && <button type="button" 
+                onClick={() => setItemInfo(prev => ({
+                    ...prev,
+                    item_image: null
+                }))}
+                className="p-2 rounded-md cursor-pointer bg-surface text-error">
+                    Remove
+                </button>}
 
                 <input type="file"
                     accept="image/jpeg, image/png, image/webp"
@@ -226,7 +235,7 @@ const ReportItem = () => {
                         item_name: e.target.value
                     }))}
                     className="w-full p-3 outline-none rounded-sm bg-surface border border-accent"
-                    placeholder="What you found?" />
+                    placeholder={itemInfo.reporting_type === "found" ? `What you found?` : "What you lost?"} />
             </div>
 
 

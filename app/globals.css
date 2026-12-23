@@ -3,39 +3,39 @@
 :root {
   color-scheme: light;
 
-  --background: #F8F7FC;
+  --background: #F5F3EC;
   --surface: #FFFFFF;
-  --sidebar: #F0ECFA;
+  --sidebar: #EAE8DF;
 
-  --text: #242036;
-  --secondary-text: #777287;
+  --text: #28312A;
+  --secondary-text: #77796F;
 
-  --accent: #7046C8;
-  --secondary-accent: #9B83D5;
+  --accent: #426B50;
+  --secondary-accent: #718C73;
 
-  --success: #5D9B78;
-  --error: #E9787D;
+  --success: #548568;
+  --error: #B76B55;
 
-  --border: #E5E0F0;
+  --border: #E3E0D6;
 }
 
 :root.dark {
   color-scheme: dark;
 
-  --background: #171421;
-  --surface: #211D30;
-  --sidebar: #29233B;
+  --background: #191E1A;
+  --surface: #252C26;
+  --sidebar: #202720;
 
-  --text: #F5F1FC;
-  --secondary-text: #B7B0C8;
+  --text: #F0F0E8;
+  --secondary-text: #A8B1A5;
 
-  --accent: #A98AEF;
-  --secondary-accent: #C3B1F2;
+  --accent: #91B49A;
+  --secondary-accent: #B1C8B3;
 
-  --success: #8BC9A2;
-  --error: #F08B91;
+  --success: #8BC49A;
+  --error: #E18A79;
 
-  --border: #3B344D;
+  --border: #394239;
 }
 
 @theme inline {

@@ -8,7 +8,7 @@ import AppName from "../common/AppName";
 const AppInfo = () => {
 
 
-    return <div className="md:w-[60%] w-full h-full flex flex-col p-10"
+    return <div className="md:w-[500px] w-full h-full flex flex-col p-10"
     >
 
         <AppName />
