@@ -3,9 +3,8 @@ import TopSearch from "@/components/portal/TopSearch";
 import PortalFeature from "./PortalFeature";
 import { useEffect, useState, useRef } from "react";
 import {
-    PanelsTopLeft,
-    LayoutGrid,
-    List
+    ArrowDown,
+    ArrowUp
 } from "lucide-react";
 import { NavOption } from "@/components/common/Dropdown";
 import Dropdown from "@/components/common/Dropdown";
@@ -36,25 +35,28 @@ const HomePage = ({ filter, order }: { filter?: "lost" | "all" | "found", order?
     const hasFetched = useRef(false);
     const viewOptions: NavOption[] = [
         {
-            id: "post",
-            name: "Post View",
-            icon: PanelsTopLeft,
-            selected: viewMode === "post",
-            onClick: () => setViewMode("post")
+            id: "asc",
+            name: "Oldest First",
+            icon: ArrowUp,
+            selected: order === "asc",
+            onClick: () => {
+                const params = new URLSearchParams(window.location.search);
+                params.set("filter", filter ?? "all");
+                params.set("order", "asc");
+                window.location.replace(`${window.location.pathname}?${params.toString()}`);
+            }
         },
         {
-            id: "grid",
-            name: "Grid View",
-            icon: LayoutGrid,
-            selected: viewMode === "grid",
-            onClick: () => setViewMode("grid")
-        },
-        {
-            id: "list",
-            name: "List View",
-            icon: List,
-            selected: viewMode === "list",
-            onClick: () => setViewMode("list")
+            id: "desc",
+            name: "Newest First",
+            icon: ArrowDown,
+            selected: order === "desc",
+            onClick: () => {
+                const params = new URLSearchParams(window.location.search);
+                params.set("filter", filter ?? "all");
+                params.set("order", "desc");
+                window.location.replace(`${window.location.pathname}?${params.toString()}`);
+            }
         }
     ];
 
@@ -113,9 +115,12 @@ const HomePage = ({ filter, order }: { filter?: "lost" | "all" | "found", order?
                 <div className="flex-1" />
 
                 <Dropdown navOptions={viewOptions} className="p-2 rounded-lg border border-border">
-                    {viewMode === "post" && <PanelsTopLeft size={20} />}
-                    {viewMode === "grid" && <LayoutGrid size={20} />}
-                    {viewMode === "list" && <List size={20} />}
+                    {order === "asc" ? (
+                        <ArrowUp size={20} />
+                    ) : (
+                        <ArrowDown size={20} />
+                    )}
+                    {order === "asc" ? "Oldest First" : "Newest First"}
                 </Dropdown>
             </div>
 

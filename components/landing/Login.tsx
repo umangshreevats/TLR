@@ -40,6 +40,7 @@ const Login = () => {
             }
 
             toast.success("Login successful");
+            window.location.replace("/portal");
         } catch(error: unknown) {
 
             if(error instanceof Error) {

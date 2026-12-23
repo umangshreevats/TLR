@@ -1,6 +1,7 @@
 "use client";
 
 import { Toaster } from "sonner";
+import { ThemeProvider } from "./ThemeProviders";
 
 export default function Providers({
     children,
@@ -8,7 +9,7 @@ export default function Providers({
     children: React.ReactNode;
 }) {
     return (
-        <>
+        <ThemeProvider>
             {children}
             <Toaster
                 position="top-right"
@@ -16,6 +17,6 @@ export default function Providers({
                 closeButton
                 duration={3000}
             />
-        </>
+        </ThemeProvider>
     );
 }

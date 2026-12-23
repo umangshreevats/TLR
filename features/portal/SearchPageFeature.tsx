@@ -4,6 +4,10 @@ import SearchCategory from "@/components/portal/SearchCategory";
 import { Category } from "./ReportItem";
 import Items from "@/components/portal/Items";
 import Dropdown from "@/components/common/Dropdown";
+import {
+    ArrowDown,
+    ArrowUp
+} from "lucide-react";
 import { useRouter } from "next/navigation";
 
 const SearchPageFeatures = ({ items, filter, order, query, page, selectedCategory, totalPages }: { items?: any, filter: "all" | "lost" | "found", order: "asc" | "desc", query: string, page: string, selectedCategory: Category, totalPages?: number }) => {
@@ -14,6 +18,39 @@ const SearchPageFeatures = ({ items, filter, order, query, page, selectedCategor
         { id: "all", name: "All Items", current: currFilter === "all" },
         { id: "lost", name: "Lost Items", current: currFilter === "lost" },
         { id: "found", name: "Found Items", current: currFilter === "found" }
+    ];
+
+    const viewOptions: any[] = [
+        {
+            id: "asc",
+            name: "Oldest First",
+            icon: ArrowUp,
+            selected: order === "asc",
+            onClick: () => {
+                const params = new URLSearchParams(window.location.search);
+                params.set("query", query);
+                params.set("category", selectedCategory);
+                params.set("page", page);
+                params.set("filter", filter ?? "all");
+                params.set("order", "asc");
+                window.location.replace(`${window.location.pathname}?${params.toString()}`);
+            }
+        },
+        {
+            id: "desc",
+            name: "Newest First",
+            icon: ArrowDown,
+            selected: order === "desc",
+            onClick: () => {
+                const params = new URLSearchParams(window.location.search);
+                params.set("query", query);
+                params.set("category", selectedCategory);
+                params.set("page", page);
+                params.set("filter", filter ?? "all");
+                params.set("order", "desc");
+                window.location.replace(`${window.location.pathname}?${params.toString()}`);
+            }
+        }
     ];
 
     const currentPage = Number(page) || 1;
@@ -45,6 +82,15 @@ const SearchPageFeatures = ({ items, filter, order, query, page, selectedCategor
             </button>)}
 
             <div className="flex-1" />
+
+            <Dropdown navOptions={viewOptions} className="p-2 rounded-lg border border-border">
+                {order === "asc" ? (
+                    <ArrowUp size={20} />
+                ) : (
+                    <ArrowDown size={20} />
+                )}
+                {order === "asc" ? "Oldest First" : "Newest First"}
+            </Dropdown>
         </div>
         <SearchCategory
             query={query}

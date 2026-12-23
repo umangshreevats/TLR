@@ -2,16 +2,17 @@
 
 import AppName from "../common/AppName";
 import { usePathname } from "next/navigation";
-import { ClipboardList, FilePlus, LogOut, House, Search } from "lucide-react";
+import { ClipboardList, FilePlus, LogOut, House, Search, SunMoon } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
+import { authClient } from "@/lib/auth/client";
 import { useAuth } from "@/app/(protected)/AuthProvider";
-
+import { useTheme } from "@/app/ThemeProviders";
 
 const AsideBar = () => {
 
 
     const { user } = useAuth();
+    const { toggleTheme } = useTheme();
     const pathname = usePathname();
     const current = pathname.split("/")[2];
     const asideOptions = [
@@ -21,13 +22,22 @@ const AsideBar = () => {
         { id: "my-reports", name: "My Reports", icon: ClipboardList, link: "/portal/my-reports", current: current === "my-reports" }
     ];
 
+
+    const handleLogout = async () => {
+        const { error } = await authClient.signOut();
+
+        if (!error) {
+            window.location.replace("/");
+        }
+    };
+
     return <div className="hidden md:block w-64 h-full bg-sidebar p-5 flex flex-col gap-5">
 
         <Link href="/portal/">
             <AppName />
         </Link>
 
-        <ul className="w-full flex flex-col gap-5">
+        <ul className="w-full mt-10 flex flex-col gap-5">
             {asideOptions.map((opt) => {
 
                 const Icon = opt.icon;
@@ -36,7 +46,7 @@ const AsideBar = () => {
                     <Link href={opt.link} className={`w-full p-2 flex gap-2 text-lg
                         items-center 
                         ${opt.current ? "text-accent font-extrabold" : "text-text font-bold"}`}>
-                        {Icon && <Icon size={20} />}
+                        {Icon && <Icon size={25} className="font-bold" />}
                         {opt.name}
                     </Link>
                 </li>
@@ -53,11 +63,33 @@ const AsideBar = () => {
                 <span className="text-sm font-semibold truncate">
                     {user.name}
                 </span>
+
+                <span className="text-sm font-light text-secondary-text truncate">
+                    {user.email}
+                </span>
             </div>
         </div>
 
+        {/*Theme Button*/}
+        <button
+            type="button"
+            onClick={toggleTheme}
+            className="w-full cursor-pointer flex items-center justify-center gap-2
+    rounded-lg border border-border p-2.5
+    text-sm font-semibold text-accent
+    bg-surface hover:bg-sidebar
+    hover:border-accent/40
+    transition-all duration-200"
+        >
+            <SunMoon size={18} />
+            Change Theme
+        </button>
+
+
         {/* Logout Button */}
         <button
+            type="button"
+            onClick={handleLogout}
             className="w-full cursor-pointer flex items-center justify-center gap-2
         rounded-lg border border-border p-2
         text-sm font-medium text-red-500

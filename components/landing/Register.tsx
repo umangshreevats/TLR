@@ -45,6 +45,7 @@ const Register = () => {
             }
 
             toast.success("Registering successful");
+            window.location.replace("/portal");
         } catch(error: unknown) {
 
             if(error instanceof Error) {
