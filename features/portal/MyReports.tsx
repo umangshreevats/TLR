@@ -54,11 +54,12 @@ const MyReports = () => {
         loadUserReports();
     }, []);
 
-    return <div className="flex-1 flex flex-col-reverse md:flex-row">
-        <section className="w-full md:w-[70%] overflow-scroll flex flex-col gap-5 p-5"
-            style={{
-                scrollbarWidth: "none"
-            }}>
+    return <div className="w-full min-w-0 flex-1 flex flex-col-reverse md:flex-row">
+        <section
+            className="w-full min-w-0 flex-1 md:flex-none md:w-[900px]
+    overflow-y-auto flex flex-col gap-5 p-5"
+            style={{ scrollbarWidth: "none" }}
+        >
             {items.length === 0 ? <div className="w-full text-center">There isn't seems to be anything here!</div> :
                 <div className="flex flex-col gap-5">
                     {items?.map((item) => (
@@ -75,7 +76,7 @@ const MyReports = () => {
                 {loading ? "Loading..." : "Load More"}
             </button> : <div className="w-full text-center">No more reports</div>}
         </section>
-        <PortalFeature items={items} />
+        <PortalFeature items={items} className="hidden xl:flex" />
     </div>
 }
 

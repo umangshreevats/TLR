@@ -96,8 +96,8 @@ const HomePage = ({ filter, order }: { filter?: "lost" | "all" | "found", order?
         loadReports();
     }, []);
 
-    return <div className="flex-1 flex flex-col-reverse md:flex-row">
-        <section className="w-full md:w-[70%] overflow-scroll flex flex-col gap-5 p-5"
+    return <div className="md:flex-1 flex flex-col-reverse md:flex-row">
+        <section className="w-full md:w-[900px] overflow-scroll flex flex-col gap-5 p-5"
             style={{
                 scrollbarWidth: "none"
             }}>
@@ -140,7 +140,8 @@ const HomePage = ({ filter, order }: { filter?: "lost" | "all" | "found", order?
                 {loading ? "Loading..." : "Load More"}
             </button> : <div className="w-full text-center">No more reports</div>}
         </section>
-        <PortalFeature items={items} />
+
+        <PortalFeature items={items} className="hidden xl:flex" />
     </div>
 }
 

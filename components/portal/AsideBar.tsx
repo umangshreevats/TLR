@@ -31,13 +31,45 @@ const AsideBar = () => {
         }
     };
 
-    return <div className="hidden md:block w-64 h-full bg-sidebar p-5 flex flex-col gap-5">
+    return <div className="w-full md:w-64 md:h-full md:bg-sidebar p-1 md:p-5 flex flex-col gap-1 md:gap-5">
 
-        <Link href="/portal/">
-            <AppName />
-        </Link>
+        <div className="w-full flex justify-between items-center">
+            <Link href="/portal/">
+                <AppName />
+            </Link>
+            <div className="flex gap-2 items-center">
+                <div className="md:hidden relative h-10 w-10 shrink-0 
+                font-bold items-center justify-center flex rounded-full overflow-hidden bg-accent text-surface">
+                    {user.name[0].toUpperCase()}
+                </div>
 
-        <ul className="w-full mt-10 flex flex-col gap-5">
+                <button
+                    type="button"
+                    onClick={toggleTheme}
+                    className="md:hidden flex w-auto md:w-full cursor-pointer items-center justify-center gap-2
+    rounded-full border border-border p-2.5
+    text-sm font-semibold text-accent
+    bg-surface hover:bg-sidebar
+    hover:border-accent/40
+    transition-all duration-200"
+                >
+                    <SunMoon size={18} />
+                </button>
+                {/* Logout Button */}
+                <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="flex md:hidden rounded-full cursor-pointer items-center justify-center gap-2
+        border border-border p-2
+        text-sm font-medium text-red-500
+        hover:bg-red-500/10 transition-colors"
+                >
+                    <LogOut size={17} />
+                </button>
+            </div>
+        </div>
+
+        <ul className="w-full md:mt-10 flex md:flex-col gap-5">
             {asideOptions.map((opt) => {
 
                 const Icon = opt.icon;
@@ -47,14 +79,14 @@ const AsideBar = () => {
                         items-center 
                         ${opt.current ? "text-accent font-extrabold" : "text-text font-bold"}`}>
                         {Icon && <Icon size={25} className="font-bold" />}
-                        {opt.name}
+                        <span className="hidden md:inline">{opt.name}</span>
                     </Link>
                 </li>
             })}
         </ul>
 
         {/* Profile Details */}
-        <div className="mt-50 flex items-center gap-3">
+        <div className="hidden mt-50 md:flex items-center gap-3">
             <div className="relative h-11 w-11 shrink-0 font-bold items-center justify-center flex rounded-full overflow-hidden bg-accent text-surface">
                 {user.name[0].toUpperCase()}
             </div>
@@ -74,7 +106,7 @@ const AsideBar = () => {
         <button
             type="button"
             onClick={toggleTheme}
-            className="w-full cursor-pointer flex items-center justify-center gap-2
+            className="hidden md:flex w-full cursor-pointer items-center justify-center gap-2
     rounded-lg border border-border p-2.5
     text-sm font-semibold text-accent
     bg-surface hover:bg-sidebar
@@ -90,7 +122,7 @@ const AsideBar = () => {
         <button
             type="button"
             onClick={handleLogout}
-            className="w-full cursor-pointer flex items-center justify-center gap-2
+            className="hidden md:flex w-full cursor-pointer items-center justify-center gap-2
         rounded-lg border border-border p-2
         text-sm font-medium text-red-500
         hover:bg-red-500/10 transition-colors"

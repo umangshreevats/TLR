@@ -141,7 +141,7 @@ const ReportItem = () => {
             setLoading(false);
         }
     }
-    return <section className="flex-1 bg-background overflow-y-scroll">
+    return <section className="w-full min-w-0 bg-background flex-1 min-h-0 overflow-y-auto">
 
         <form onSubmit={handleReportSubmit} className="w-full flex flex-col p-5 gap-8">
             <div className="w-full">
