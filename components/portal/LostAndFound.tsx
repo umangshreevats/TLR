@@ -11,22 +11,19 @@ const LostAndFound = ({ items }: { items: any[] }) => {
             label: "Total Items",
             value: total,
             description: "All reported items",
-            color: "text-accent",
-            icon: "📦"
+            color: "text-accent"
         },
         {
             label: "Lost Items",
             value: lost,
             description: "Items reported lost",
-            color: "text-error",
-            icon: "🔍"
+            color: "text-error"
         },
         {
             label: "Found Items",
             value: found,
             description: "Items reported found",
-            color: "text-success",
-            icon: "✓"
+            color: "text-success"
         }
     ];
 
@@ -38,15 +35,11 @@ const LostAndFound = ({ items }: { items: any[] }) => {
                     key={stat.label}
                     className="min-w-0 flex flex-col justify-between gap-3
                     rounded-lg border border-border bg-surface p-3 md:p-4
-                    shadow-sm transition-colors hover:bg-sidebar"
+                    shadow-sm hover:bg-sidebar"
                 >
                     <div className="flex items-center justify-between gap-1">
                         <span className="text-secondary-text text-xs md:text-sm font-medium">
                             {stat.label}
-                        </span>
-
-                        <span className="text-sm md:text-lg">
-                            {stat.icon}
                         </span>
                     </div>
 
