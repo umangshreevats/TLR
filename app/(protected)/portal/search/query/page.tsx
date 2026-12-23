@@ -24,10 +24,11 @@ export default async function SearchQuery(
 
     const { page, query, category, filter, order } = queries;
 
-    const limit = 10;
+    const limit = 1;
     const currentPage = Math.max(1, Number(page) || 1);
     const offset = (currentPage - 1) * limit;
 
+    const orderBy = order === "desc" ? sql`DESC` : sql`ASC`;
 
     const [items, count] = await Promise.all([
         sql`
@@ -58,7 +59,7 @@ export default async function SearchQuery(
             ri.item_name ILIKE ${`%${query ?? ""}%`}
             OR ri.item_description ILIKE ${`%${query ?? ""}%`}
         )
-        ORDER BY ri.created_at DESC
+        ORDER BY ri.created_at ${orderBy}
         LIMIT ${limit}
         OFFSET ${offset}
     `,

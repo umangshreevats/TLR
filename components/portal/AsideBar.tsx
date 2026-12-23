@@ -31,7 +31,9 @@ const AsideBar = () => {
         }
     };
 
-    return <div className="w-full md:w-64 md:h-full md:bg-sidebar p-1 md:p-5 flex flex-col gap-1 md:gap-5">
+    return <div className="w-full md:w-64 md:h-full md:bg-sidebar p-1 md:p-5 flex flex-col gap-1 md:gap-5 md:overflow-y-scroll" style={{
+        scrollbarWidth: "none"
+    }}>
 
         <div className="w-full flex justify-between items-center">
             <Link href="/portal/">

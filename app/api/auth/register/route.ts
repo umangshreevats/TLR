@@ -41,9 +41,9 @@ export async function POST(request: NextRequest) {
             console.error(error);
             return NextResponse.json({
                 success: false,
-                message: "Error occured while login"
+                message: "Error occured while registering: " + error.message
             }, {
-                status: 401
+                status: 500
             })
         }
 

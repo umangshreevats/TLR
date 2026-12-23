@@ -65,7 +65,7 @@ const HomePage = ({ filter, order }: { filter?: "lost" | "all" | "found", order?
         setLoading(true);
         try {
 
-            const response = await fetch(`/api/report/${user.institution_id}?limit=10&skip=${skip}&filter=${currFilter}`);
+            const response = await fetch(`/api/report/${user.institution_id}?limit=10&skip=${skip}&filter=${currFilter}&order=${order ?? "asc"}`);
 
             const result = await response.json();
 
