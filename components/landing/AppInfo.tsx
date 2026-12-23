@@ -15,8 +15,8 @@ const AppInfo = () => {
 
         <div className="w-full p-5 mt-10 flex flex-col gap-10">
 
-            <h2 className="w-full text-text font-bold text-3xl text">About</h2>
-            <p className="w-full text-secondary-text">
+            <h2 className="w-full text-background font-bold text-3xl text">About</h2>
+            <p className="w-full text-surface">
                 {appInfo}
             </p>
         </div>
